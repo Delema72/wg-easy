@@ -1,0 +1,25 @@
+name: delema-vpn
+services:
+  vpn:
+    image: ghcr.io/wg-easy/wg-easy:15
+    environment:
+      INSECURE: "true" # HTTP only via SSH on localhost
+    restart: unless-stopped
+    volumes:
+      - config:/etc/wireguard
+    ports:
+      - "51820:51820/udp"
+      - "127.0.0.1:51821:51821/tcp"
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: 1
+      net.ipv4.conf.all.src_valid_mark: 1
+      net.ipv6.conf.all.disable_ipv6: 0
+      net.ipv6.conf.all.forwarding: 1
+      net.ipv6.conf.default.forwarding: 1
+    networks: [tunnel]
+networks:
+  tunnel:
+    enable_ipv6: true
+volumes:
+  config:

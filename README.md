@@ -1,3 +1,11 @@
+# Delema VPN
+
+[Настройка сервера и подключение iPhone](delema-vpn/README.md) · [Конфигурация Docker Compose](delema-vpn/compose.yaml)
+
+Для Delema VPN используйте файлы из каталога `delema-vpn`. Панель управления сохраняет название wg-easy. Ниже приведена документация исходного проекта.
+
+---
+
 # WireGuard Easy
 
 [![Build & Publish latest Image](https://github.com/wg-easy/wg-easy/actions/workflows/deploy.yml/badge.svg)](https://github.com/wg-easy/wg-easy/actions/workflows/deploy.yml)
